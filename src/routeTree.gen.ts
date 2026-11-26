@@ -10,33 +10,237 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
+import { Route as AuthenticatedAdminBranchesRouteImport } from './routes/_authenticated/admin/branches'
+import { Route as AuthenticatedAdminReportsRouteImport } from './routes/_authenticated/admin/reports'
+import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated/admin/users'
+import { Route as AuthenticatedBranchDeliveriesRouteImport } from './routes/_authenticated/branch/deliveries'
+import { Route as AuthenticatedOrdersIdRouteImport } from './routes/_authenticated/orders/$id'
+import { Route as AuthenticatedWarehouseDeliveryNotesRouteImport } from './routes/_authenticated/warehouse/delivery-notes'
+import { Route as AuthenticatedWarehouseIncomingOrdersRouteImport } from './routes/_authenticated/warehouse/incoming-orders'
+import { Route as AuthenticatedWarehouseInventoryRouteImport } from './routes/_authenticated/warehouse/inventory'
+import { Route as AuthenticatedOfficeOrdersIndexRouteImport } from './routes/_authenticated/office/orders/index'
+import { Route as AuthenticatedOfficeOrdersNewRouteImport } from './routes/_authenticated/office/orders/new'
+import { Route as AuthenticatedPurchasingRequestsIndexRouteImport } from './routes/_authenticated/purchasing/requests/index'
+import { Route as AuthenticatedPurchasingRequestsIdRouteImport } from './routes/_authenticated/purchasing/requests/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedNotificationsRoute =
+  AuthenticatedNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedAdminBranchesRoute =
+  AuthenticatedAdminBranchesRouteImport.update({
+    id: '/admin/branches',
+    path: '/admin/branches',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedAdminReportsRoute =
+  AuthenticatedAdminReportsRouteImport.update({
+    id: '/admin/reports',
+    path: '/admin/reports',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedAdminUsersRoute = AuthenticatedAdminUsersRouteImport.update({
+  id: '/admin/users',
+  path: '/admin/users',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedBranchDeliveriesRoute =
+  AuthenticatedBranchDeliveriesRouteImport.update({
+    id: '/branch/deliveries',
+    path: '/branch/deliveries',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedOrdersIdRoute = AuthenticatedOrdersIdRouteImport.update({
+  id: '/orders/$id',
+  path: '/orders/$id',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedWarehouseDeliveryNotesRoute =
+  AuthenticatedWarehouseDeliveryNotesRouteImport.update({
+    id: '/warehouse/delivery-notes',
+    path: '/warehouse/delivery-notes',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedWarehouseIncomingOrdersRoute =
+  AuthenticatedWarehouseIncomingOrdersRouteImport.update({
+    id: '/warehouse/incoming-orders',
+    path: '/warehouse/incoming-orders',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedWarehouseInventoryRoute =
+  AuthenticatedWarehouseInventoryRouteImport.update({
+    id: '/warehouse/inventory',
+    path: '/warehouse/inventory',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedOfficeOrdersIndexRoute =
+  AuthenticatedOfficeOrdersIndexRouteImport.update({
+    id: '/office/orders/',
+    path: '/office/orders/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedOfficeOrdersNewRoute =
+  AuthenticatedOfficeOrdersNewRouteImport.update({
+    id: '/office/orders/new',
+    path: '/office/orders/new',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedPurchasingRequestsIndexRoute =
+  AuthenticatedPurchasingRequestsIndexRouteImport.update({
+    id: '/purchasing/requests/',
+    path: '/purchasing/requests/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedPurchasingRequestsIdRoute =
+  AuthenticatedPurchasingRequestsIdRouteImport.update({
+    id: '/purchasing/requests/$id',
+    path: '/purchasing/requests/$id',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/notifications': typeof AuthenticatedNotificationsRoute
+  '/admin/branches': typeof AuthenticatedAdminBranchesRoute
+  '/admin/reports': typeof AuthenticatedAdminReportsRoute
+  '/admin/users': typeof AuthenticatedAdminUsersRoute
+  '/branch/deliveries': typeof AuthenticatedBranchDeliveriesRoute
+  '/orders/$id': typeof AuthenticatedOrdersIdRoute
+  '/warehouse/delivery-notes': typeof AuthenticatedWarehouseDeliveryNotesRoute
+  '/warehouse/incoming-orders': typeof AuthenticatedWarehouseIncomingOrdersRoute
+  '/warehouse/inventory': typeof AuthenticatedWarehouseInventoryRoute
+  '/office/orders/new': typeof AuthenticatedOfficeOrdersNewRoute
+  '/purchasing/requests/$id': typeof AuthenticatedPurchasingRequestsIdRoute
+  '/office/orders/': typeof AuthenticatedOfficeOrdersIndexRoute
+  '/purchasing/requests/': typeof AuthenticatedPurchasingRequestsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/notifications': typeof AuthenticatedNotificationsRoute
+  '/admin/branches': typeof AuthenticatedAdminBranchesRoute
+  '/admin/reports': typeof AuthenticatedAdminReportsRoute
+  '/admin/users': typeof AuthenticatedAdminUsersRoute
+  '/branch/deliveries': typeof AuthenticatedBranchDeliveriesRoute
+  '/orders/$id': typeof AuthenticatedOrdersIdRoute
+  '/warehouse/delivery-notes': typeof AuthenticatedWarehouseDeliveryNotesRoute
+  '/warehouse/incoming-orders': typeof AuthenticatedWarehouseIncomingOrdersRoute
+  '/warehouse/inventory': typeof AuthenticatedWarehouseInventoryRoute
+  '/office/orders/new': typeof AuthenticatedOfficeOrdersNewRoute
+  '/purchasing/requests/$id': typeof AuthenticatedPurchasingRequestsIdRoute
+  '/office/orders': typeof AuthenticatedOfficeOrdersIndexRoute
+  '/purchasing/requests': typeof AuthenticatedPurchasingRequestsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/login': typeof LoginRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
+  '/_authenticated/admin/branches': typeof AuthenticatedAdminBranchesRoute
+  '/_authenticated/admin/reports': typeof AuthenticatedAdminReportsRoute
+  '/_authenticated/admin/users': typeof AuthenticatedAdminUsersRoute
+  '/_authenticated/branch/deliveries': typeof AuthenticatedBranchDeliveriesRoute
+  '/_authenticated/orders/$id': typeof AuthenticatedOrdersIdRoute
+  '/_authenticated/warehouse/delivery-notes': typeof AuthenticatedWarehouseDeliveryNotesRoute
+  '/_authenticated/warehouse/incoming-orders': typeof AuthenticatedWarehouseIncomingOrdersRoute
+  '/_authenticated/warehouse/inventory': typeof AuthenticatedWarehouseInventoryRoute
+  '/_authenticated/office/orders/new': typeof AuthenticatedOfficeOrdersNewRoute
+  '/_authenticated/purchasing/requests/$id': typeof AuthenticatedPurchasingRequestsIdRoute
+  '/_authenticated/office/orders/': typeof AuthenticatedOfficeOrdersIndexRoute
+  '/_authenticated/purchasing/requests/': typeof AuthenticatedPurchasingRequestsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/dashboard'
+    | '/notifications'
+    | '/admin/branches'
+    | '/admin/reports'
+    | '/admin/users'
+    | '/branch/deliveries'
+    | '/orders/$id'
+    | '/warehouse/delivery-notes'
+    | '/warehouse/incoming-orders'
+    | '/warehouse/inventory'
+    | '/office/orders/new'
+    | '/purchasing/requests/$id'
+    | '/office/orders/'
+    | '/purchasing/requests/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/dashboard'
+    | '/notifications'
+    | '/admin/branches'
+    | '/admin/reports'
+    | '/admin/users'
+    | '/branch/deliveries'
+    | '/orders/$id'
+    | '/warehouse/delivery-notes'
+    | '/warehouse/incoming-orders'
+    | '/warehouse/inventory'
+    | '/office/orders/new'
+    | '/purchasing/requests/$id'
+    | '/office/orders'
+    | '/purchasing/requests'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/login'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/notifications'
+    | '/_authenticated/admin/branches'
+    | '/_authenticated/admin/reports'
+    | '/_authenticated/admin/users'
+    | '/_authenticated/branch/deliveries'
+    | '/_authenticated/orders/$id'
+    | '/_authenticated/warehouse/delivery-notes'
+    | '/_authenticated/warehouse/incoming-orders'
+    | '/_authenticated/warehouse/inventory'
+    | '/_authenticated/office/orders/new'
+    | '/_authenticated/purchasing/requests/$id'
+    | '/_authenticated/office/orders/'
+    | '/_authenticated/purchasing/requests/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  LoginRoute: typeof LoginRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +252,167 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/notifications': {
+      id: '/_authenticated/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof AuthenticatedNotificationsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/admin/branches': {
+      id: '/_authenticated/admin/branches'
+      path: '/admin/branches'
+      fullPath: '/admin/branches'
+      preLoaderRoute: typeof AuthenticatedAdminBranchesRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/admin/reports': {
+      id: '/_authenticated/admin/reports'
+      path: '/admin/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AuthenticatedAdminReportsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/admin/users': {
+      id: '/_authenticated/admin/users'
+      path: '/admin/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AuthenticatedAdminUsersRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/branch/deliveries': {
+      id: '/_authenticated/branch/deliveries'
+      path: '/branch/deliveries'
+      fullPath: '/branch/deliveries'
+      preLoaderRoute: typeof AuthenticatedBranchDeliveriesRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/orders/$id': {
+      id: '/_authenticated/orders/$id'
+      path: '/orders/$id'
+      fullPath: '/orders/$id'
+      preLoaderRoute: typeof AuthenticatedOrdersIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/warehouse/delivery-notes': {
+      id: '/_authenticated/warehouse/delivery-notes'
+      path: '/warehouse/delivery-notes'
+      fullPath: '/warehouse/delivery-notes'
+      preLoaderRoute: typeof AuthenticatedWarehouseDeliveryNotesRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/warehouse/incoming-orders': {
+      id: '/_authenticated/warehouse/incoming-orders'
+      path: '/warehouse/incoming-orders'
+      fullPath: '/warehouse/incoming-orders'
+      preLoaderRoute: typeof AuthenticatedWarehouseIncomingOrdersRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/warehouse/inventory': {
+      id: '/_authenticated/warehouse/inventory'
+      path: '/warehouse/inventory'
+      fullPath: '/warehouse/inventory'
+      preLoaderRoute: typeof AuthenticatedWarehouseInventoryRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/office/orders/': {
+      id: '/_authenticated/office/orders/'
+      path: '/office/orders'
+      fullPath: '/office/orders/'
+      preLoaderRoute: typeof AuthenticatedOfficeOrdersIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/office/orders/new': {
+      id: '/_authenticated/office/orders/new'
+      path: '/office/orders/new'
+      fullPath: '/office/orders/new'
+      preLoaderRoute: typeof AuthenticatedOfficeOrdersNewRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/purchasing/requests/': {
+      id: '/_authenticated/purchasing/requests/'
+      path: '/purchasing/requests'
+      fullPath: '/purchasing/requests/'
+      preLoaderRoute: typeof AuthenticatedPurchasingRequestsIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/purchasing/requests/$id': {
+      id: '/_authenticated/purchasing/requests/$id'
+      path: '/purchasing/requests/$id'
+      fullPath: '/purchasing/requests/$id'
+      preLoaderRoute: typeof AuthenticatedPurchasingRequestsIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
+interface AuthenticatedRouteChildren {
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedNotificationsRoute: typeof AuthenticatedNotificationsRoute
+  AuthenticatedAdminBranchesRoute: typeof AuthenticatedAdminBranchesRoute
+  AuthenticatedAdminReportsRoute: typeof AuthenticatedAdminReportsRoute
+  AuthenticatedAdminUsersRoute: typeof AuthenticatedAdminUsersRoute
+  AuthenticatedBranchDeliveriesRoute: typeof AuthenticatedBranchDeliveriesRoute
+  AuthenticatedOrdersIdRoute: typeof AuthenticatedOrdersIdRoute
+  AuthenticatedWarehouseDeliveryNotesRoute: typeof AuthenticatedWarehouseDeliveryNotesRoute
+  AuthenticatedWarehouseIncomingOrdersRoute: typeof AuthenticatedWarehouseIncomingOrdersRoute
+  AuthenticatedWarehouseInventoryRoute: typeof AuthenticatedWarehouseInventoryRoute
+  AuthenticatedOfficeOrdersNewRoute: typeof AuthenticatedOfficeOrdersNewRoute
+  AuthenticatedPurchasingRequestsIdRoute: typeof AuthenticatedPurchasingRequestsIdRoute
+  AuthenticatedOfficeOrdersIndexRoute: typeof AuthenticatedOfficeOrdersIndexRoute
+  AuthenticatedPurchasingRequestsIndexRoute: typeof AuthenticatedPurchasingRequestsIndexRoute
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedNotificationsRoute: AuthenticatedNotificationsRoute,
+  AuthenticatedAdminBranchesRoute: AuthenticatedAdminBranchesRoute,
+  AuthenticatedAdminReportsRoute: AuthenticatedAdminReportsRoute,
+  AuthenticatedAdminUsersRoute: AuthenticatedAdminUsersRoute,
+  AuthenticatedBranchDeliveriesRoute: AuthenticatedBranchDeliveriesRoute,
+  AuthenticatedOrdersIdRoute: AuthenticatedOrdersIdRoute,
+  AuthenticatedWarehouseDeliveryNotesRoute:
+    AuthenticatedWarehouseDeliveryNotesRoute,
+  AuthenticatedWarehouseIncomingOrdersRoute:
+    AuthenticatedWarehouseIncomingOrdersRoute,
+  AuthenticatedWarehouseInventoryRoute: AuthenticatedWarehouseInventoryRoute,
+  AuthenticatedOfficeOrdersNewRoute: AuthenticatedOfficeOrdersNewRoute,
+  AuthenticatedPurchasingRequestsIdRoute:
+    AuthenticatedPurchasingRequestsIdRoute,
+  AuthenticatedOfficeOrdersIndexRoute: AuthenticatedOfficeOrdersIndexRoute,
+  AuthenticatedPurchasingRequestsIndexRoute:
+    AuthenticatedPurchasingRequestsIndexRoute,
+}
+
+const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
+  AuthenticatedRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

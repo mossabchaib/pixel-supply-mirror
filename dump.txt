@@ -1,0 +1,357 @@
+===== package.json ===== 
+{
+  "name": "tanstack_start_ts",
+  "private": true,
+  "sideEffects": false,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "build:dev": "vite build --mode development",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "overrides": {
+    "rolldown": "1.2.1",
+    "shell-quote": ">=1.11.0"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5.2.2",
+    "@radix-ui/react-accordion": "^1.2.12",
+    "@radix-ui/react-alert-dialog": "^1.1.15",
+    "@radix-ui/react-aspect-ratio": "^1.1.8",
+    "@radix-ui/react-avatar": "^1.1.11",
+    "@radix-ui/react-checkbox": "^1.3.3",
+    "@radix-ui/react-collapsible": "^1.1.12",
+    "@radix-ui/react-context-menu": "^2.2.16",
+    "@radix-ui/react-dialog": "^1.1.15",
+    "@radix-ui/react-dropdown-menu": "^2.1.16",
+    "@radix-ui/react-hover-card": "^1.1.15",
+    "@radix-ui/react-label": "^2.1.8",
+    "@radix-ui/react-menubar": "^1.1.16",
+    "@radix-ui/react-navigation-menu": "^1.2.14",
+    "@radix-ui/react-popover": "^1.1.15",
+    "@radix-ui/react-progress": "^1.1.8",
+    "@radix-ui/react-radio-group": "^1.3.8",
+    "@radix-ui/react-scroll-area": "^1.2.10",
+    "@radix-ui/react-select": "^2.2.6",
+    "@radix-ui/react-separator": "^1.1.8",
+    "@radix-ui/react-slider": "^1.3.6",
+    "@radix-ui/react-slot": "^1.2.4",
+    "@radix-ui/react-switch": "^1.2.6",
+    "@radix-ui/react-tabs": "^1.1.13",
+    "@radix-ui/react-toggle": "^1.1.10",
+    "@radix-ui/react-toggle-group": "^1.1.11",
+    "@radix-ui/react-tooltip": "^1.2.8",
+    "@supabase/supabase-js": "^2.119.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-query": "^5.101.1",
+    "@tanstack/react-router": "1.170.42",
+    "@tanstack/react-start": "1.168.61",
+    "@tanstack/router-plugin": "1.168.43",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "date-fns": "^4.1.0",
+    "embla-carousel-react": "^8.6.0",
+    "i18next": "^27.2.9",
+    "input-otp": "^1.4.2",
+    "lucide-react": "^0.575.0",
+    "react": "^19.2.0",
+    "react-day-picker": "^9.14.0",
+    "react-dom": "^19.2.0",
+    "react-hook-form": "^7.71.2",
+    "react-i18next": "^18.0.3",
+    "react-resizable-panels": "^4.6.5",
+    "recharts": "^2.15.4",
+    "sonner": "^2.0.7",
+    "tailwind-merge": "^3.5.0",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.3.4",
+    "vaul": "^1.1.2",
+    "vite-tsconfig-paths": "^6.0.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.32.0",
+    "@lovable.dev/vite-tanstack-config": "2.27.2",
+    "@testing-library/jest-dom": "^6.6.0",
+    "@testing-library/react": "^16.0.0",
+    "@types/node": "^22.16.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "drizzle-kit": "0.x",
+    "drizzle-orm": "0.x",
+    "eslint": "^9.32.0",
+    "eslint-config-prettier": "^10.1.1",
+    "eslint-plugin-prettier": "^5.2.6",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^15.15.0",
+    "jsdom": "^20.0.3",
+    "nitro": "3.0.260603-beta",
+    "postgres": "^4.1.1",
+    "prettier": "^3.7.3",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.73.0",
+    "vite": "8.1.7",
+    "vitest": "^4.1.12"
+  }
+}
+===== src\routes\__root.tsx ===== 
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  Outlet,
+  Link,
+  createRootRouteWithContext,
+  useRouter,
+  HeadContent,
+  Scripts,
+  type ErrorComponentProps,
+} from "@tanstack/react-router";
+import { useEffect, type ReactNode } from "react";
+
+import appCss from "../styles.css?url";
+import { reportLovableError } from "../lib/lovable-error-reporting";
+
+function NotFoundComponent() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <div className="max-w-md text-center">
+        <h1 className="text-7xl font-bold text-foreground">404</h1>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          The page you're looking for doesn't exist or has been moved.
+        </p>
+        <div className="mt-6">
+          <Link
+            to="/"
+            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Go home
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
+  console.error(error);
+  const router = useRouter();
+  useEffect(() => {
+    reportLovableError(error, { boundary: "tanstack_root_error_component" });
+  }, [error]);
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <div className="max-w-md text-center">
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">
+          This page didn't load
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Something went wrong on our end. You can try refreshing or head back home.
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
+          <button
+            onClick={() => {
+              router.invalidate();
+              reset();
+            }}
+            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Try again
+          </button>
+          <a
+            href="/"
+            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+          >
+            Go home
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  head: () => ({
+    // Replace these placeholders with the app's name and description when first building the app.
+    // Each content route, / included, must still set its own head(). Never add og:image or
+    // twitter:image here: every page without its own would inherit the root's preview image.
+    meta: [
+      { charSet: "utf-8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { title: "Lovable App" },
+      { name: "description", content: "Lovable Generated Project" },
+      { name: "author", content: "Lovable" },
+      { property: "og:title", content: "Lovable App" },
+      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:site", content: "@Lovable" },
+    ],
+    links: [
+      {
+        rel: "stylesheet",
+        href: appCss,
+      },
+      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+    ],
+  }),
+  shellComponent: RootShell,
+  component: RootComponent,
+  notFoundComponent: NotFoundComponent,
+  errorComponent: ErrorComponent,
+});
+
+function RootShell({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <HeadContent />
+      </head>
+      <body>
+        {children}
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
+function RootComponent() {
+  const { queryClient } = Route.useRouteContext();
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <Outlet />
+    </QueryClientProvider>
+  );
+}
+===== src\routes\index.tsx ===== 
+import { createFileRoute } from "@tanstack/react-router";
+
+// The home route ships no og:image, so serve-time hosting can inject the
+// project's social preview (explicit og:image or latest screenshot).
+export const Route = createFileRoute("/")({
+  component: Index,
+});
+
+// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+function Index() {
+  return (
+    <div
+      className="flex min-h-screen items-center justify-center"
+      style={{ backgroundColor: "#fcfbf8" }}
+    >
+      <img
+        data-lovable-blank-page-placeholder="REMOVE_THIS"
+        src="https://cdn.gpteng.co/blank-app-v1.svg"
+        alt="Your app will live here!"
+      />
+    </div>
+  );
+}
+===== src\routes.tsx ===== 
+import { webRoles, teams, type WebRole } from '@/config/access';
+// Central route contract; TanStack's generated file routes adapt these definitions.
+export const routeDefinitions = {
+ dashboard: { path: '/dashboard', title: 'nav.dashboard', roles: webRoles },
+ notifications: { path: '/notifications', title: 'nav.notifications', roles: webRoles },
+ orderDetails: { path: '/orders/$id', title: 'nav.orderDetails', roles: webRoles },
+ users: { path: '/admin/users', title: 'nav.users', roles: teams.admin },
+ branches: { path: '/admin/branches', title: 'nav.branches', roles: teams.admin },
+ reports: { path: '/admin/reports', title: 'nav.reports', roles: teams.admin },
+ officeOrders: { path: '/office/orders', title: 'nav.officeOrders', roles: teams.office },
+ newOrder: { path: '/office/orders/new', title: 'nav.newOrder', roles: teams.office },
+ incomingOrders: { path: '/warehouse/incoming-orders', title: 'nav.incomingOrders', roles: teams.warehouse },
+ inventory: { path: '/warehouse/inventory', title: 'nav.inventory', roles: teams.warehouse },
+ deliveryNotes: { path: '/warehouse/delivery-notes', title: 'nav.deliveryNotes', roles: teams.warehouse },
+ purchaseRequests: { path: '/purchasing/requests', title: 'nav.purchaseRequests', roles: teams.purchasing },
+ purchaseDetails: { path: '/purchasing/requests/$id', title: 'nav.purchaseDetails', roles: teams.purchasing },
+ branchDeliveries: { path: '/branch/deliveries', title: 'nav.branchDeliveries', roles: teams.branch },
+} as const satisfies Record<string,{path:string;title:string;roles:readonly WebRole[]}>;
+export type PageKey = keyof typeof routeDefinitions;
+===== src\router.tsx ===== 
+import { QueryClient } from "@tanstack/react-query";
+import { createRouter } from "@tanstack/react-router";
+import { routeTree } from "./routeTree.gen";
+
+export const getRouter = () => {
+  // One client per request: a module-level QueryClient leaks cached data between SSR requests.
+  const queryClient = new QueryClient();
+
+  const router = createRouter({
+    routeTree,
+    context: { queryClient },
+    scrollRestoration: true,
+    // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
+    defaultPreloadStaleTime: 0,
+  });
+
+  return router;
+};
+===== src\features\auth\api\viewer.ts ===== 
+import { queryOptions } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
+import { isWebRole, type WebRole } from '@/config/access';
+import type { Database } from '@/integrations/supabase/types';
+export type Viewer = { userId: string; email: string; role: WebRole; profile: Database['public']['Tables']['profiles']['Row'] };
+export const viewerOptions = (userId: string, email: string) => queryOptions({ queryKey: ['viewer',userId], staleTime: 30_000, queryFn: async (): Promise<Viewer> => {
+ const [p,r] = await Promise.all([supabase.from('profiles').select('*').eq('id',userId).single(),supabase.from('user_roles').select('role').eq('user_id',userId).single()]);
+ if(p.error || r.error || !p.data?.is_active || !r.data || !isWebRole(r.data.role)) throw new Error('auth.blocked');
+ return { userId, email, role:r.data.role, profile:p.data };
+} });
+===== src\features\auth\hooks\useViewer.ts ===== 
+import { getRouteApi } from '@tanstack/react-router';
+export function useViewer() { return getRouteApi('/_authenticated').useRouteContext().viewer; }
+===== src\config\access.ts ===== 
+export const webRoles = ['admin', 'office_employee', 'warehouse_manager', 'purchasing_officer', 'branch_manager'] as const;
+export type WebRole = typeof webRoles[number];
+export type UserRole = WebRole | 'driver';
+export function isWebRole(role: string): role is WebRole { return webRoles.some(r => r === role); }
+export function canAccess(role: UserRole, allowed: readonly WebRole[]): boolean { return isWebRole(role) && allowed.includes(role); }
+export const teams = { admin: ['admin'], office: ['admin','office_employee'], warehouse: ['admin','warehouse_manager'], purchasing: ['admin','purchasing_officer'], branch: ['admin','branch_manager'] } as const satisfies Record<string,readonly WebRole[]>;
+===== src\config\navigation.ts ===== 
+import { LayoutDashboard, Bell, Users, Building2, ChartNoAxesCombined, ClipboardList, Plus, Warehouse, Package, Truck, ShoppingCart, ClipboardCheck } from 'lucide-react';
+import { routeDefinitions } from '@/routes';
+import { canAccess, type UserRole } from './access';
+export const navigation = [
+ { key: 'dashboard', group: 'overview', icon: LayoutDashboard }, { key: 'notifications', group: 'overview', icon: Bell },
+ { key: 'officeOrders', group: 'operations', icon: ClipboardList }, { key: 'newOrder', group: 'operations', icon: Plus },
+ { key: 'incomingOrders', group: 'operations', icon: ClipboardList }, { key: 'inventory', group: 'operations', icon: Warehouse }, { key: 'deliveryNotes', group: 'operations', icon: Truck },
+ { key: 'purchaseRequests', group: 'operations', icon: ShoppingCart }, { key: 'branchDeliveries', group: 'operations', icon: ClipboardCheck },
+ { key: 'users', group: 'management', icon: Users }, { key: 'branches', group: 'management', icon: Building2 }, { key: 'reports', group: 'management', icon: ChartNoAxesCombined },
+] as const;
+export function navigationFor(role: UserRole) { return navigation.filter(item => canAccess(role, routeDefinitions[item.key].roles)); }
+export { Package };
+===== src\features\dashboard\pages\DashboardPage.tsx ===== 
+import { FeaturePlaceholder } from '@/components/shared/FeaturePlaceholder';
+export function DashboardPage() { return <FeaturePlaceholder page="dashboard"/>; }
+===== src\routes\README.md ===== 
+# Routes
+
+TanStack Start uses **file-based routing**. Every `.tsx` file in this directory
+defines a route. Do **not** create `src/pages/`, `src/routes/_app/index.tsx`, or
+`app/layout.tsx` — those are Next.js / Remix conventions. The only root layout
+is `src/routes/__root.tsx`.
+
+## Conventions
+
+| File | URL |
+| --- | --- |
+| `index.tsx` | `/` |
+| `about.tsx` | `/about` |
+| `users/index.tsx` | `/users` |
+| `users/$id.tsx` | `/users/:id` (dynamic — bare `$`, no curly braces) |
+| `posts/{-$category}.tsx` | `/posts/:category?` (optional segment) |
+| `files/$.tsx` | `/files/*` (splat — read via `_splat` param, never `*`) |
+| `_layout.tsx` | layout route (renders children via `<Outlet />`) |
+| `__root.tsx` | app shell — wraps every page; preserve `<Outlet />` |
+
+`routeTree.gen.ts` is auto-generated. Don't edit it by hand.
