@@ -1,0 +1,2 @@
+import i18n from './i18n';
+export function pageHead(key: string) { const title = `${i18n.t(key)} | ${i18n.t('app.name')}`; const description = `${i18n.t('app.subtitle')} — ${i18n.t(key)}`; return { meta: [{ title },{ name:'description',content:description },{ property:'og:title',content:title },{ property:'og:description',content:description },{ property:'og:type',content:'website' },{ name:'twitter:card',content:'summary_large_image' }] }; }

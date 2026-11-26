@@ -1,0 +1,2 @@
+export const statusTone = { draft:'neutral',sent:'info',under_review:'warning',approved:'success',awaiting_purchase:'warning',preparing:'info',ready_for_delivery:'success',assigned_to_driver:'info',in_delivery:'info',delivered:'success',rejected:'danger',cancelled:'neutral',pending:'warning',in_progress:'info',purchased:'success',assigned:'info',in_transit:'info',failed:'danger' } as const;
+export type Status = keyof typeof statusTone;

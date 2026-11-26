@@ -1,0 +1,4 @@
+import { useTranslation } from 'react-i18next';
+import { Dialog,DialogContent,DialogTitle,DialogDescription,DialogFooter } from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+export function ConfirmDialog({open,onOpenChange,title,description,onConfirm,busy=false}:{open:boolean;onOpenChange:(open:boolean)=>void;title:string;description:string;onConfirm:()=>void;busy?:boolean}){const {t}=useTranslation();return <Dialog open={open} onOpenChange={onOpenChange}><DialogContent dir="rtl"><DialogTitle>{title}</DialogTitle><DialogDescription>{description}</DialogDescription><DialogFooter className="gap-2"><Button variant="outline" onClick={()=>onOpenChange(false)}>{t('common.cancel')}</Button><Button variant="destructive" disabled={busy} onClick={onConfirm}>{t('common.confirm')}</Button></DialogFooter></DialogContent></Dialog>;}

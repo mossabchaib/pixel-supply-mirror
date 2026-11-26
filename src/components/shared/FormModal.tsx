@@ -1,0 +1,5 @@
+import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Dialog,DialogContent,DialogTitle,DialogDescription,DialogFooter } from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+export function FormModal({open,onOpenChange,title,description,children,onSubmit,busy=false}:{open:boolean;onOpenChange:(open:boolean)=>void;title:string;description?:string;children:ReactNode;onSubmit:()=>void;busy?:boolean}) { const {t}=useTranslation(); return <Dialog open={open} onOpenChange={onOpenChange}><DialogContent dir="rtl"><DialogTitle>{title}</DialogTitle><DialogDescription>{description ?? title}</DialogDescription><form onSubmit={e=>{e.preventDefault();onSubmit();}} className="space-y-5">{children}<DialogFooter className="gap-2"><Button variant="outline" type="button" onClick={()=>onOpenChange(false)}>{t('common.cancel')}</Button><Button type="submit" disabled={busy}>{t(busy?'common.saving':'common.save')}</Button></DialogFooter></form></DialogContent></Dialog>; }

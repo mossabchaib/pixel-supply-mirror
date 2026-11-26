@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Foundation architecture
+- Keep TanStack Start file routes as thin adapters to feature-owned page modules; the template runtime requires file-based routing rather than React Router.
+- Keep route permissions in `src/config/access.ts` and sidebar entries in `src/config/navigation.ts`; both consume the same role list to prevent mismatches.
+- Store roles only in protected `user_roles`, not profiles or user-editable metadata, to prevent privilege escalation.
+- Use one managed authenticated layout for session access and a child RoleRoute for permissions; database RLS independently enforces access.
+- Keep shared presentation in `src/components/shared`, layout in `src/components/layout`, and each feature's pages/components/hooks/api isolated for parallel development.
+- Keep locale resources and semantic design tokens centralized; feature modules consume keys and shared components without redefining the system.
+- Provision demo auth accounts out of band with the privileged Auth API; never embed their passwords or a privileged client in frontend source.
