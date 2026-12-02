@@ -1,0 +1,806 @@
+{
+  "app": {
+    "name": "Smart Supply Chain",
+    "subtitle": "Plateforme de gestion de la chaîne d'approvisionnement",
+    "short": "SC",
+    "copyright": "© 2026 Smart Supply Chain. Tous droits réservés.",
+    "workspace": "Espace de travail",
+    "connected": "Connecté au système"
+  },
+  "layout": {
+    "brand": "Smart Supply Chain",
+    "tagline": "Gestion des opérations",
+    "groups": {
+      "overview": "Vue d'ensemble",
+      "operations": "Opérations",
+      "management": "Gestion"
+    },
+    "notifications": "Notifications",
+    "profile": "Mon profil",
+    "logout": "Se déconnecter",
+    "language": "Langue"
+  },
+  "nav": {
+    "overview": "Vue d'ensemble",
+    "operations": "Opérations",
+    "management": "Gestion",
+    "dashboard": "Tableau de bord",
+    "notifications": "Notifications",
+    "orderDetails": "Détails de la commande",
+    "users": "Utilisateurs",
+    "branches": "Succursales",
+    "reports": "Rapports",
+    "officeOrders": "Commandes",
+    "newOrder": "Nouvelle commande",
+    "incomingOrders": "Commandes reçues",
+    "inventory": "Inventaire",
+    "deliveryNotes": "Bons de livraison",
+    "purchaseRequests": "Demandes d'achat",
+    "purchaseDetails": "Détails de la demande d'achat",
+    "branchDeliveries": "Livraisons",
+    "forbidden": "Accès refusé",
+    "collapse": "Réduire le menu",
+    "expand": "Développer le menu",
+    "menu": "Menu"
+  },
+  "roles": {
+    "admin": "Directeur général",
+    "office_employee": "Employé de bureau",
+    "warehouse_manager": "Responsable d'entrepôt",
+    "purchasing_officer": "Responsable des achats",
+    "branch_manager": "Responsable de succursale",
+    "driver": "Chauffeur"
+  },
+  "pages": {
+    "dashboardSubtitle": "Bienvenue, {{name}}",
+    "dashboardEmpty": "Aucune donnée à afficher pour le moment",
+    "dashboardEmptyBody": "Les données de votre espace de travail s'afficheront ici.",
+    "empty": "Aucun enregistrement pour le moment",
+    "emptyBody": "Les enregistrements s'afficheront ici dès qu'ils seront disponibles.",
+    "notificationsEmpty": "Vous êtes à jour",
+    "notificationsEmptyBody": "Aucune nouvelle notification pour le moment.",
+    "forbidden": "Vous n'avez pas accès à cette page",
+    "forbiddenBody": "Cette page n'est pas disponible pour votre rôle actuel.",
+    "subtitle": "Espace de travail : {{role}}",
+    "breadcrumb": "Accueil"
+  },
+  "common": {
+    "search": "Rechercher…",
+    "all": "Tout",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page {{page}} sur {{total}}",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "save": "Enregistrer les modifications",
+    "saving": "Enregistrement…",
+    "close": "Fermer",
+    "loading": "Chargement…",
+    "error": "Impossible de charger les données. Veuillez réessayer.",
+    "retry": "Réessayer",
+    "noResults": "Aucun résultat",
+    "filter": "Filtrer",
+    "profile": "Profil",
+    "logout": "Se déconnecter",
+    "fullName": "Nom complet",
+    "phone": "Numéro de téléphone",
+    "saved": "Modifications enregistrées",
+    "account": "Compte",
+    "today": "Aujourd'hui",
+    "readAll": "Tout marquer comme lu",
+    "unread": "Non lu",
+    "logoutError": "Impossible de se déconnecter. Veuillez réessayer."
+  },
+  "status": {
+    "draft": "Brouillon",
+    "sent": "Envoyé",
+    "under_review": "En cours d'examen",
+    "approved": "Approuvé",
+    "awaiting_purchase": "En attente d'achat",
+    "preparing": "En préparation",
+    "ready_for_delivery": "Prêt pour la livraison",
+    "assigned_to_driver": "Affecté au chauffeur",
+    "in_delivery": "En cours de livraison",
+    "delivered": "Livré",
+    "rejected": "Refusé",
+    "cancelled": "Annulé",
+    "pending": "En attente",
+    "in_progress": "En cours",
+    "purchased": "Acheté",
+    "assigned": "Affecté",
+    "in_transit": "En transit",
+    "failed": "Échec de la livraison"
+  },
+  "admin": {
+    "branches": {
+      "add": "Ajouter une succursale",
+      "confirm": {
+        "deactivateBody": "Voulez-vous désactiver cette succursale ? Vous pourrez la réactiver plus tard.",
+        "deactivateTitle": "Désactiver la succursale"
+      },
+      "edit": "Modifier la succursale",
+      "empty": {
+        "body": "Commencez par ajouter votre première succursale.",
+        "title": "Aucune succursale pour le moment"
+      },
+      "fields": {
+        "address": "Adresse",
+        "name": "Nom de la succursale"
+      },
+      "list": "Liste des succursales",
+      "subtitle": "Gérez les succursales de l'entreprise et leurs coordonnées",
+      "toast": {
+        "activated": "Succursale activée",
+        "created": "Succursale ajoutée",
+        "deactivated": "Succursale désactivée",
+        "saveFailed": "Impossible d'enregistrer la succursale. Veuillez réessayer.",
+        "updated": "Succursale mise à jour"
+      }
+    },
+    "common": {
+      "actions": "Actions",
+      "activate": "Activer",
+      "active": "Actif",
+      "deactivate": "Désactiver",
+      "edit": "Modifier",
+      "errorBody": "Vérifiez votre connexion, puis réessayez.",
+      "inactive": "Inactif",
+      "required": "Ce champ est obligatoire",
+      "status": "Statut"
+    },
+    "reports": {
+      "action": {
+        "statusChanged": "Changement de statut"
+      },
+      "activityLog": "Journal d'activité",
+      "charts": {
+        "byBranch": "Commandes par succursale",
+        "byDay": "Commandes par jour sur les 30 derniers jours",
+        "byStatus": "Commandes par statut"
+      },
+      "columns": {
+        "action": "Action",
+        "change": "Changement de statut",
+        "date": "Date",
+        "entity": "Entité",
+        "user": "Utilisateur"
+      },
+      "empty": {
+        "body": "Les statistiques et les graphiques s'afficheront dès que des commandes seront créées.",
+        "title": "Aucune commande pour le moment"
+      },
+      "entity": {
+        "deliveryNotes": "Bons de livraison",
+        "orders": "Commandes",
+        "purchaseRequests": "Demandes d'achat"
+      },
+      "logEmpty": {
+        "body": "Les changements de statut des commandes, des achats et des livraisons s'afficheront ici.",
+        "title": "Aucune activité enregistrée"
+      },
+      "ordersCount": "Nombre de commandes",
+      "overview": "Résumé des commandes",
+      "stats": {
+        "delivered": "Livrées",
+        "inProgress": "En cours",
+        "rejectedCancelled": "Refusées / annulées",
+        "total": "Total des commandes"
+      },
+      "subtitle": "Vue d'ensemble des commandes et journal d'activité du système",
+      "unknownBranch": "Succursale inconnue"
+    },
+    "users": {
+      "add": "Ajouter un utilisateur",
+      "confirm": {
+        "deactivateBody": "Cet utilisateur ne pourra plus accéder au système. Vous pourrez le réactiver plus tard.",
+        "deactivateTitle": "Désactiver l'utilisateur"
+      },
+      "edit": "Modifier l'utilisateur",
+      "empty": {
+        "body": "Commencez par ajouter votre premier utilisateur.",
+        "title": "Aucun utilisateur pour le moment"
+      },
+      "errors": {
+        "createFailed": "Impossible de créer l'utilisateur",
+        "emailTaken": "Cette adresse e-mail est déjà utilisée",
+        "loadFailed": "Impossible de charger les utilisateurs",
+        "passwordInvalid": "Mot de passe invalide",
+        "selfDeactivate": "Vous ne pouvez pas désactiver votre propre compte",
+        "selfRestricted": "Vous ne pouvez pas désactiver votre propre compte ni modifier votre rôle",
+        "statusUpdateFailed": "Impossible de mettre à jour le statut de l'utilisateur",
+        "unauthorized": "Vous n'êtes pas autorisé à effectuer cette opération",
+        "updateFailed": "Impossible de mettre à jour l'utilisateur"
+      },
+      "fields": {
+        "branch": "Succursale",
+        "email": "E-mail",
+        "password": "Mot de passe",
+        "role": "Rôle"
+      },
+      "list": "Liste des utilisateurs",
+      "noBranch": "Aucune succursale",
+      "selfNote": "Vous ne pouvez pas modifier votre propre rôle ni désactiver votre propre compte.",
+      "subtitle": "Gérez les comptes utilisateurs, leurs rôles et leurs succursales",
+      "toast": {
+        "activated": "Utilisateur activé",
+        "created": "Utilisateur ajouté",
+        "deactivated": "Utilisateur désactivé",
+        "saveFailed": "Impossible d'enregistrer l'utilisateur. Veuillez réessayer.",
+        "updated": "Utilisateur mis à jour"
+      },
+      "validation": {
+        "emailInvalid": "Adresse e-mail invalide",
+        "passwordShort": "Le mot de passe doit contenir au moins 8 caractères"
+      }
+    }
+  },
+  "auth": {
+    "login": {
+      "brandName": "Smart Supply Chain",
+      "badge": "Gestion intelligente et intégrée",
+      "heroTitle": "Pilotez votre chaîne d'approvisionnement",
+      "heroHighlight": "depuis un seul endroit.",
+      "heroDescription": "Une plateforme unifiée pour gérer les commandes, le stock, les achats et les livraisons, avec un suivi en temps réel de toutes les opérations.",
+      "features": {
+        "inventory": {
+          "title": "Gestion de l'inventaire",
+          "desc": "Suivez les produits et les quantités"
+        },
+        "orders": {
+          "title": "Gestion des commandes",
+          "desc": "Suivi complet du cycle de vie des commandes"
+        },
+        "delivery": {
+          "title": "Gestion des livraisons",
+          "desc": "Organisez et suivez les livraisons"
+        },
+        "security": {
+          "title": "Accès sécurisé",
+          "desc": "Autorisations d'accès selon le rôle de l'utilisateur"
+        }
+      },
+      "mobileTitle": "Plateforme Smart Supply Chain",
+      "welcomeTitle": "Bon retour",
+      "welcomeSubtitle": "Saisissez les informations de votre compte pour accéder au tableau de bord et gérer vos opérations.",
+      "cardTitle": "Connexion",
+      "cardDescription": "Utilisez votre e-mail et votre mot de passe",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "showPassword": "Afficher le mot de passe",
+      "hidePassword": "Masquer le mot de passe",
+      "submit": "Se connecter",
+      "submitting": "Connexion en cours...",
+      "secureNote": "Accès sécurisé réservé aux utilisateurs autorisés",
+      "errors": {
+        "invalidCredentials": "E-mail ou mot de passe incorrect",
+        "notAuthorized": "Ce compte n'est pas autorisé à accéder à la plateforme"
+      }
+    },
+    "profile": {
+      "title": "Profil",
+      "description": "Vous pouvez modifier uniquement votre nom et votre numéro de téléphone.",
+      "fullName": "Nom complet",
+      "phone": "Numéro de téléphone",
+      "nameRequired": "Le nom complet est obligatoire",
+      "saved": "Modifications enregistrées",
+      "saveError": "Impossible d'enregistrer les modifications. Veuillez réessayer."
+    }
+  },
+  "branch": {
+    "approved": "Le bon de livraison a été approuvé et affecté au chauffeur",
+    "bl": {
+      "appName": "Smart Supply Chain",
+      "branch": "Succursale",
+      "date": "Date",
+      "driver": "Chauffeur",
+      "noItems": "Aucun article",
+      "notes": "Remarques",
+      "order": "Numéro de commande",
+      "preview": "Bon de livraison",
+      "print": "Imprimer le BL",
+      "product": "Article",
+      "quantity": "Quantité",
+      "signDriver": "Signature du chauffeur",
+      "signReceiver": "Signature du destinataire",
+      "sku": "SKU",
+      "status": "Statut",
+      "title": "Bon de livraison",
+      "unit": "Unité",
+      "view": "Afficher / imprimer"
+    },
+    "columns": {
+      "bl": "Numéro BL",
+      "branch": "Succursale",
+      "date": "Date",
+      "driver": "Chauffeur",
+      "order": "Commande",
+      "status": "Statut"
+    },
+    "empty": "Aucun bon de livraison",
+    "emptyBody": "Les bons de livraison s'afficheront ici lorsque le responsable d'entrepôt les enverra à votre succursale.",
+    "errors": {
+      "denied": "Vous n'avez pas l'autorisation d'approuver ce bon de livraison.",
+      "generic": "Une erreur inattendue s'est produite. Veuillez réessayer.",
+      "statusChanged": "Le statut du bon de livraison a changé. Actualisez la page."
+    },
+    "listTitle": "Bons de livraison",
+    "review": {
+      "approve": "Approuver et affecter au chauffeur",
+      "body": "Examinez les articles, choisissez le chauffeur, puis approuvez le bon de livraison.",
+      "chooseDriver": "Choisir le chauffeur",
+      "driver": "Chauffeur",
+      "driversError": "Impossible de charger la liste des chauffeurs.",
+      "noDrivers": "Aucun chauffeur n'est disponible actuellement.",
+      "open": "Examiner et approuver",
+      "title": "Examen du bon de livraison"
+    },
+    "stats": {
+      "delivered": "Livrés",
+      "onTheWay": "Affectés / en transit",
+      "review": "En attente d'approbation"
+    },
+    "subtitle": "Examinez les bons de livraison de votre succursale, choisissez le chauffeur, puis approuvez-les."
+  },
+  "dashboard": {
+    "states": {
+      "error": "Impossible de charger les données. Veuillez réessayer.",
+      "retry": "Réessayer"
+    },
+    "columns": {
+      "orderNumber": "Numéro de commande",
+      "branch": "Succursale",
+      "status": "Statut",
+      "date": "Date",
+      "purchaseOrder": "Commande liée",
+      "blNumber": "Numéro BL"
+    },
+    "stats": {
+      "totalOrders": "Total des commandes",
+      "openOrders": "Commandes en cours",
+      "deliveredOrders": "Commandes livrées",
+      "openPurchases": "Demandes d'achat ouvertes",
+      "newIncoming": "Nouvelles commandes reçues",
+      "underReview": "En cours d'examen",
+      "awaitingPurchase": "En attente d'achat",
+      "preparing": "En préparation",
+      "readyDetail": "Prêtes pour la livraison : {{count}}",
+      "drafts": "Brouillons",
+      "inProgressOrders": "En cours",
+      "rejectedOrders": "Commandes refusées",
+      "pendingRequests": "Nouvelles demandes d'achat",
+      "inProgressRequests": "En cours",
+      "purchasedRequests": "Acheté",
+      "awaitingApproval": "En attente de votre approbation",
+      "approvedNotes": "Approuvés",
+      "onTheWay": "Affectés / en transit",
+      "deliveredNotes": "Livrés"
+    },
+    "sections": {
+      "ordersByStatus": "Commandes par statut (30 derniers jours)",
+      "ordersPerDay": "Commandes des 7 derniers jours",
+      "recentOrders": "Commandes récentes",
+      "pendingIncoming": "Commandes reçues en attente d'examen",
+      "myOrders": "Mes commandes",
+      "openRequests": "Demandes d'achat ouvertes",
+      "deliveries": "Bons de livraison"
+    },
+    "charts": {
+      "ordersCount": "Nombre de commandes"
+    }
+  },
+  "notifications": {
+    "header": {
+      "center": "Centre de notifications",
+      "title": "Notifications",
+      "subtitle": "Suivez les dernières mises à jour et l'activité du système.",
+      "markAllRead": "Tout marquer comme lu"
+    },
+    "summary": {
+      "total": "Total des notifications",
+      "unread": "Non lues"
+    },
+    "list": {
+      "title": "Toutes les notifications",
+      "count": "Notifications : {{count}}",
+      "loading": "Chargement des notifications...",
+      "newBadge": "• Nouveau"
+    },
+    "empty": {
+      "title": "Aucune notification",
+      "description": "Les nouvelles mises à jour et activités s'afficheront ici."
+    }
+  },
+  "events": {
+    "newOrder": "Nouvelle commande",
+    "newOrderBody": "Une nouvelle commande a été envoyée et attend d'être examinée",
+    "newPurchase": "Nouvelle demande d'achat",
+    "newPurchaseBody": "Une nouvelle demande d'achat a été créée et attend d'être traitée",
+    "lowStock": "Alerte : stock faible",
+    "lowStockBody": "Le stock d'un produit est passé sous le seuil minimum",
+    "deliveryAssigned": "Ordre de livraison affecté",
+    "deliveryAssignedBody": "Un chauffeur a été affecté à un nouvel ordre de livraison",
+    "orderApproved": "Votre commande a été approuvée",
+"orderApprovedBody": "Le responsable d'entrepôt a approuvé votre commande, elle passe en préparation",
+"orderRejected": "Votre commande a été refusée",
+"orderRejectedBody": "Le responsable d'entrepôt a refusé votre commande. Consultez les remarques de la commande",
+"orderAssigned": "Votre commande est affectée à un chauffeur",
+"orderAssignedBody": "Un chauffeur a été affecté à la livraison de votre commande",
+"orderInDelivery": "Votre commande est en cours de livraison",
+"orderInDeliveryBody": "Votre commande est partie en livraison",
+"orderDelivered": "Commande livrée",
+"orderDeliveredBody": "La commande a été livrée avec succès",
+"orderCancelled": "Commande annulée",
+"orderCancelledBody": "Une commande en cours de traitement a été annulée",
+"purchaseCompleted": "Demande d'achat terminée",
+"purchaseCompletedBody": "Les produits manquants ont été achetés et le stock est à jour",
+"purchaseCancelled": "Demande d'achat annulée",
+"purchaseCancelledBody": "La demande d'achat a été annulée, consultez la commande",
+"newDeliveryNote": "Nouveau bon de livraison",
+"newDeliveryNoteBody": "Un nouveau bon de livraison attend votre examen et l'affectation d'un chauffeur",
+"deliveryFailed": "Livraison échouée",
+"deliveryFailedBody": "La livraison d'une commande a échoué"
+  },
+  "orders": {
+    "actions": {
+      "cancel": "Annuler la commande",
+      "delete": "Supprimer le brouillon",
+      "edit": "Modifier",
+      "send": "Envoyer la commande"
+    },
+    "confirm": {
+      "cancelBody": "Voulez-vous vraiment annuler cette commande ? Cette action est irréversible.",
+      "cancelTitle": "Annuler la commande",
+      "deleteBody": "Le brouillon et ses articles seront définitivement supprimés. Voulez-vous continuer ?",
+      "deleteTitle": "Supprimer le brouillon"
+    },
+    "details": {
+      "historySubtitle": "Historique des modifications et des opérations effectuées sur la commande",
+      "historyTitle": "Historique des changements de statut",
+      "itemsSubtitle": "Produits et quantités demandés",
+      "itemsTitle": "Articles de la commande",
+      "notFound": "La commande est introuvable ou vous n'y avez pas accès",
+      "overviewSubtitle": "Informations principales et statut de la commande",
+      "overviewTitle": "Aperçu de la commande",
+      "relatedSubtitle": "Détails des opérations liées à cette commande",
+      "relatedTitle": "Informations associées",
+      "subtitle": "Suivez le statut et les articles de la commande",
+      "timelineSubtitle": "Étapes d'avancement de la commande"
+    },
+    "edit": {
+      "description": "Modifiez les remarques et les articles demandés.",
+      "footerNote": "Les modifications du brouillon ne seront enregistrées qu'après un clic sur le bouton Enregistrer.",
+      "itemsHint": "Gérez les produits et les quantités demandés",
+      "itemsTitle": "Articles de la commande",
+      "notesHint": "Ajoutez des détails ou des instructions supplémentaires pour la commande",
+      "notesPlaceholder": "Saisissez vos remarques ici...",
+      "notesTitle": "Remarques de la commande",
+      "title": "Modifier le brouillon"
+    },
+    "editor": {
+      "addItem": "Ajouter un article",
+      "empty": "Aucun article ajouté",
+      "emptyHint": "Commencez par ajouter des produits à la commande",
+      "itemNumber": "Article {{number}}",
+      "productPlaceholder": "Sélectionner un produit",
+      "removeItem": "Supprimer l'article",
+      "subtitle": "Sélectionnez les produits et les quantités demandés",
+      "title": "Articles de la commande"
+    },
+    "errorState": {
+      "body": "Une erreur s'est produite lors de la connexion au serveur.",
+      "retry": "Réessayer",
+      "title": "Impossible de charger les données. Veuillez réessayer."
+    },
+    "errors": {
+      "deleteBlocked": "Impossible de supprimer la commande : vous n'en avez pas l'autorisation ou elle n'est plus un brouillon.",
+      "noItems": "Une commande sans article ne peut pas être envoyée.",
+      "notDraft": "La commande n'est plus un brouillon ; elle ne peut donc pas être modifiée.",
+      "updateBlocked": "Impossible de mettre à jour la commande : son statut a changé ou vous n'en avez pas l'autorisation."
+    },
+    "fields": {
+      "availableQty": "Quantité disponible",
+      "branch": "Succursale",
+      "createdAt": "Date de création",
+      "creator": "Créé par",
+      "notes": "Remarques",
+      "orderNumber": "Numéro de commande",
+      "product": "Produit",
+      "quantity": "Quantité",
+      "requestedQty": "Quantité demandée",
+      "sku": "SKU",
+      "status": "Statut",
+      "unit": "Unité"
+    },
+    "history": {
+      "by": "Par",
+      "date": "Date",
+      "empty": "Aucun changement de statut enregistré",
+      "footer": "Journal d'activité de la commande",
+      "from": "Statut précédent",
+      "subtitle": "Suivez tous les changements apportés à la commande",
+      "title": "Historique des changements de statut",
+      "to": "Nouveau statut"
+    },
+    "items": {
+      "empty": "Cette commande ne contient aucun article",
+      "footer": "Détails des articles de la commande",
+      "subtitle": "Détails des produits et des quantités",
+      "title": "Articles de la commande"
+    },
+    "related": {
+      "deliveries": "Bons de livraison",
+      "deliverySubtitle": "Historique des livraisons liées à cette commande",
+      "loadFailed": "Impossible de charger les données. Veuillez réessayer.",
+      "none": "Aucun enregistrement lié.",
+      "purchaseRequest": "Demande d'achat",
+      "purchaseSubtitle": "Demandes d'achat générées à partir de cette commande",
+      "purchases": "Demandes d'achat liées"
+    },
+    "timeline": {
+      "awaitingPurchase": "La commande attend l'achat des articles manquants.",
+      "cancelled": "Cette commande a été annulée.",
+      "footer": "Suivez les étapes de la commande",
+      "rejected": "Cette commande a été refusée et n'ira pas plus loin.",
+      "statusNotice": "Mise à jour du statut de la commande",
+      "subtitle": "Étapes de traitement de la commande et statut actuel",
+      "title": "Avancement de la commande"
+    },
+    "toast": {
+      "actionFailed": "Impossible d'effectuer l'action",
+      "cancelled": "Commande annulée",
+      "deleted": "Brouillon supprimé",
+      "sent": "Commande envoyée",
+      "updateFailed": "Impossible d'enregistrer les modifications",
+      "updated": "Modifications de la commande enregistrées"
+    },
+    "validation": {
+      "badQty": "La quantité doit être supérieure à zéro.",
+      "duplicate": "Un même produit ne peut pas apparaître deux fois dans une commande.",
+      "noItems": "Ajoutez au moins un article.",
+      "noProduct": "Sélectionnez un produit sur chaque ligne."
+    }
+  },
+  "office": {
+    "newOrder": {
+      "errors": {
+        "noBranch": "Sélectionnez une succursale."
+      },
+      "toast": {
+        "savedNotSent": "La commande a été enregistrée comme brouillon, mais n'a pas pu être envoyée. Envoyez-la depuis la page de détails.",
+        "sent": "Commande envoyée",
+        "savedDraft": "Commande enregistrée comme brouillon",
+        "createFailed": "Impossible de créer la commande. Aucune donnée n'a été enregistrée."
+      },
+      "subtitle": "Sélectionnez la succursale et les produits demandés",
+      "details": "Informations de la commande",
+      "fields": {
+        "branch": "Succursale",
+        "notes": "Remarques"
+      },
+      "placeholders": {
+        "branch": "Sélectionner une succursale"
+      },
+      "items": "Produits de la commande",
+      "actions": {
+        "saveDraft": "Enregistrer comme brouillon",
+        "send": "Envoyer la commande"
+      }
+    },
+    "orders": {
+      "columns": {
+        "orderNumber": "Numéro de commande",
+        "branch": "Succursale",
+        "status": "Statut",
+        "itemsCount": "Nombre de produits",
+        "createdAt": "Date de création"
+      },
+      "actions": {
+        "view": "Afficher",
+        "newOrder": "Nouvelle commande"
+      },
+      "subtitle": "Créez des commandes et suivez leur statut",
+      "stats": {
+        "total": "Total des commandes",
+        "drafts": "Brouillons",
+        "inProgress": "En cours",
+        "delivered": "Livrées"
+      },
+      "empty": {
+        "title": "Aucune commande pour le moment",
+        "description": "Commencez par créer une commande et l'envoyer à l'entrepôt."
+      }
+    }
+  },
+  "purchasing": {
+    "subtitle": "Suivez les demandes d'achat et saisissez les quantités achetées et leurs prix.",
+    "listTitle": "Liste des demandes d'achat",
+    "requestsCount": "Demandes d'achat : {{count}}",
+    "empty": "Aucune demande d'achat",
+    "emptyBody": "Les demandes d'achat créées par le responsable d'entrepôt s'afficheront ici.",
+    "open": "Ouvrir la demande",
+    "back": "Retour aux demandes d'achat",
+    "notFound": "Demande d'achat introuvable",
+    "notFoundBody": "La demande a peut-être été supprimée, ou vous n'avez pas l'autorisation de la consulter.",
+    "cancel": "Annuler la demande",
+    "cancelled": "Demande d'achat annulée",
+    "detailsSubtitle": "Saisissez la quantité achetée et le prix unitaire de chaque article, puis terminez l'achat pour mettre à jour le stock.",
+    "detailsTitle": "Détails de la demande d'achat",
+    "detailsHint": "Informations de la demande, son statut et la commande liée",
+    "itemsTitle": "Articles de la demande d'achat",
+    "itemsHint": "Saisissez les quantités achetées et les prix unitaires",
+    "noItems": "Cette demande ne contient aucun article",
+    "saved": "Progression enregistrée",
+    "saveProgress": "Enregistrer la progression",
+    "complete": "Terminer l'achat",
+    "completed": "Achat terminé et stock mis à jour",
+    "readOnly": "Cette demande est clôturée et ne peut plus être modifiée.",
+    "actionsHint": "Enregistrez la progression pour conserver les quantités et les prix saisis, ou terminez l'achat pour mettre à jour le stock.",
+    "columns": {
+      "order": "Commande",
+      "branch": "Succursale",
+      "items": "Nombre d'articles",
+      "status": "Statut",
+      "date": "Date de création"
+    },
+    "stats": {
+      "pending": "En attente de démarrage",
+      "inProgress": "En cours",
+      "purchased": "Acheté"
+    },
+    "info": {
+      "status": "Statut de la demande d'achat",
+      "order": "Commande",
+      "orderStatus": "Statut de la commande",
+      "branch": "Succursale",
+      "created": "Date de création",
+      "notes": "Remarques"
+    },
+    "cancelConfirm": {
+      "title": "Annuler la demande d'achat",
+      "body": "La demande d'achat sera annulée et ne pourra plus être modifiée. Voulez-vous continuer ?"
+    },
+    "confirm": {
+      "title": "Confirmer la fin de l'achat",
+      "body": "Les quantités suivantes seront ajoutées au stock de l'entrepôt central et la demande ne pourra plus être modifiée.",
+      "listTitle": "Articles qui seront enregistrés",
+      "short": "Attention : {{count}} des articles ont une quantité inférieure à la quantité demandée.",
+      "action": "Confirmer et terminer"
+    },
+    "errors": {
+      "statusChanged": "La demande d'achat n'est plus ouverte à la modification. Actualisez la page.",
+      "denied": "Vous n'avez pas l'autorisation de modifier cette demande.",
+      "generic": "Une erreur inattendue s'est produite. Veuillez réessayer.",
+      "invalidNumber": "Saisissez un nombre valide (0 ou plus)",
+      "priceRequired": "Saisissez le prix unitaire",
+      "fixFields": "Corrigez les champs signalés, puis réessayez.",
+      "noQuantity": "Saisissez une quantité achetée pour au moins un article."
+    },
+    "items": {
+      "count": "Nombre d'articles",
+      "heading": "Articles de la demande",
+      "product": "Article",
+      "required": "Quantité demandée",
+      "stock": "Stock actuel",
+      "purchased": "Quantité achetée",
+      "unitPrice": "Prix unitaire",
+      "total": "Total",
+      "grandTotal": "Coût total de l'achat",
+      "short": "Inférieure à la quantité demandée",
+      "editHint": "Saisissez les quantités et les prix réels de chaque article",
+      "viewHint": "Détails des articles et quantités enregistrées",
+      "editable": "Modifiable"
+    }
+  },
+  "warehouse": {
+    "delivery": {
+      "blNumber": "Numéro BL",
+      "branch": "Succursale",
+      "branchManager": "Responsable de succursale",
+      "create": "Créer un BL",
+      "createHint": "Assurez-vous que les articles suivants sont préparés. Le bon de livraison sera envoyé au responsable de succursale pour examen.",
+      "createTitle": "Créer un bon de livraison pour la commande {{number}}",
+      "created": "Bon de livraison créé",
+      "createdAt": "Date de création",
+      "createdBy": "Créé par",
+      "details": "Détails",
+      "driver": "Chauffeur",
+      "empty": "Aucun bon de livraison pour le moment",
+      "emptyBody": "Les bons de livraison s'afficheront ici une fois les commandes préparées.",
+      "forOrder": "Commande {{number}} · {{branch}}",
+      "itemsCount": "Articles : {{count}}",
+      "noteMissing": "La commande est prête, mais son bon de livraison n'a pas encore été créé. Veuillez réessayer.",
+      "order": "Commande",
+      "preparing": "Préparation de la commande démarrée",
+      "print": {
+        "button": "Imprimer le BL",
+        "driver": "Chauffeur",
+        "receiver": "Destinataire",
+        "title": "Bon de livraison",
+        "warehouse": "Magasinier"
+      },
+      "qty": "Quantité",
+      "startPreparing": "Démarrer la préparation",
+      "status": "Statut",
+      "subtitle": "Préparez les commandes approuvées, créez les bons de livraison et suivez leur statut",
+      "toPrepare": "Commandes en préparation",
+      "tracking": "Suivi du statut",
+      "waitingPurchase": "En attente de la fin de la demande d'achat"
+    },
+    "errors": {
+      "check": "Valeur invalide : la quantité ne peut pas être négative ni inférieure à la quantité réservée.",
+      "duplicate": "Cette valeur est déjà utilisée (le code produit doit être unique).",
+      "duplicateBl": "Un bon de livraison existe déjà pour cette commande.",
+      "forbidden": "Vous n'avez pas l'autorisation d'effectuer cette action.",
+      "generic": "Une erreur inattendue s'est produite. Veuillez réessayer.",
+      "insufficientStock": "Le stock est insuffisant pour préparer cette commande ; elle conserve donc son statut actuel.",
+      "listSeparator": ", ",
+      "noShortage": "Tous les articles sont disponibles ; aucune demande d'achat n'est nécessaire.",
+      "purchasePending": "La demande d'achat n'est pas encore terminée.",
+      "reasonRequired": "Le motif du refus est obligatoire.",
+      "shortage": "Le stock est insuffisant pour tous les articles demandés. Créez une demande d'achat pour couvrir le manque.",
+      "shortageItem": "{{name}} (demandé : {{requested}}, disponible : {{available}})",
+      "stale": "Le statut de la commande a changé. Actualisez la page et réessayez.",
+      "stockSaveFailed": "Le produit a été enregistré, mais la quantité n'a pas pu l'être. Ouvrez le produit et enregistrez de nouveau la quantité."
+    },
+    "inventory": {
+      "active": "Produit actif",
+      "addProduct": "Ajouter un produit",
+      "available": "Disponible",
+      "belowReserved": "La quantité ne peut pas être inférieure à la quantité réservée ({{reserved}}).",
+      "defaultUnit": "Pièce",
+      "editProduct": "Modifier le produit",
+      "empty": "Aucun produit pour le moment",
+      "emptyBody": "Ajoutez votre premier produit pour commencer à suivre le stock.",
+      "formHint": "Informations du produit et sa quantité dans l'entrepôt central.",
+      "inactive": "Inactif",
+      "invalidNumbers": "Les quantités doivent être des nombres non négatifs.",
+      "list": "Liste des produits",
+      "low": "Stock faible",
+      "lowCount": "Produits sous le seuil minimum de stock",
+      "minLevel": "Seuil minimum de stock",
+      "name": "Nom du produit",
+      "ok": "Suffisant",
+      "outCount": "Produits en rupture de stock",
+      "quantity": "Quantité en stock",
+      "quantityShort": "Quantité",
+      "requiredFields": "Le nom, le code et l'unité sont obligatoires.",
+      "reserved": "Réservé",
+      "reservedHint": "Actuellement réservé : {{reserved}}",
+      "saved": "Produit et stock enregistrés",
+      "sku": "Code (SKU)",
+      "state": "Statut",
+      "subtitle": "Produits et quantités disponibles dans l'entrepôt central",
+      "totalProducts": "Nombre de produits",
+      "unit": "Unité"
+    },
+    "orders": {
+      "approve": "Approuver la commande",
+      "approved": "Commande approuvée",
+      "availability": "Disponibilité",
+      "available": "Disponible",
+      "createPurchase": "Créer une demande d'achat",
+      "createdBy": "Créé par : {{name}}",
+      "empty": "Aucune commande reçue",
+      "emptyBody": "Les commandes envoyées par les employés de bureau s'afficheront ici.",
+      "enough": "Disponible",
+      "missing": "Manque {{qty}}",
+      "newCount": "Nouvelles commandes",
+      "product": "Produit",
+      "purchaseCreated": "Demande d'achat créée",
+      "purchaseHint": "Une demande d'achat sera créée pour les quantités manquantes et le statut de la commande passera à « En attente d'achat ».",
+      "purchaseNotes": "Remarques pour le responsable des achats (facultatif)",
+      "purchaseTitle": "Demande d'achat pour la commande {{number}}",
+      "reason": "Motif du refus",
+      "reject": "Refuser la commande",
+      "rejectHint": "Saisissez le motif du refus ; il s'affichera dans les remarques de la commande.",
+      "rejectTitle": "Refuser la commande {{number}}",
+      "rejected": "Commande refusée",
+      "rejectionNote": "Motif du refus : {{reason}}",
+      "requested": "Demandé",
+      "reviewCount": "En cours d'examen",
+      "reviewStarted": "Examen de la commande démarré",
+      "startReview": "Commencer l'examen",
+      "subtitle": "Examinez les commandes envoyées et vérifiez la disponibilité des articles en stock"
+    }
+  }
+}

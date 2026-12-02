@@ -1,4 +1,24 @@
-import { useQuery,queryOptions } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-export function useOfficeOrdersOptions(page=0) { return queryOptions({ queryKey:['office','orders',page],queryFn:async()=>{ const {data,error,count}=await supabase.from('orders').select('*',{count:'exact'}).order('id').range(page*25,page*25+24);if(error)throw error;return {rows:data,total:count??0}; } }); }
-export function useOfficeOrders(page=0) { return useQuery(useOfficeOrdersOptions(page)); }
+import type { WebRole } from '@/config/access';
+
+/**
+ * Orders for the office list. RLS lets office employees read every order,
+ * so an office employee is filtered to created_by = own id; admin sees all.
+ */
+export function useOfficeOrders(userId: string, role: WebRole) {
+  return useQuery({
+    queryKey: ['office', 'orders', role === 'admin' ? 'all' : userId],
+    queryFn: async () => {
+      let query = supabase
+        .from('orders')
+        .select('id, order_number, status, created_at, branch:branches(name), order_items(count)')
+        .order('created_at', { ascending: false });
+      if (role !== 'admin') query = query.eq('created_by', userId);
+      const { data, error } = await query;
+      if (error) throw error;
+      return data;
+    },
+  });
+}
+export type OfficeOrderRow = NonNullable<ReturnType<typeof useOfficeOrders>['data']>[number];
