@@ -1,0 +1,1 @@
+import{f as e,h as t}from"./i18nInstance-BX-MPlgW.js";var n=t(e(),1),r=n.createContext(null);function i(e){return n.useContext(r)}export{r as n,i as t};

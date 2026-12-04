@@ -1,0 +1,1 @@
+var e=[`admin`,`office_employee`,`warehouse_manager`,`purchasing_officer`,`branch_manager`];function t(t){return e.some(e=>e===t)}function n(e,n){return t(e)&&n.includes(e)}var r={admin:[`admin`],office:[`admin`,`office_employee`],warehouse:[`admin`,`warehouse_manager`],purchasing:[`admin`,`purchasing_officer`],branch:[`admin`,`branch_manager`]};export{e as i,t as n,r,n as t};

@@ -22,6 +22,8 @@ import { Route as AuthenticatedOrdersIdRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedWarehouseDeliveryNotesRouteImport } from './routes/_authenticated/warehouse/delivery-notes'
 import { Route as AuthenticatedWarehouseIncomingOrdersRouteImport } from './routes/_authenticated/warehouse/incoming-orders'
 import { Route as AuthenticatedWarehouseInventoryRouteImport } from './routes/_authenticated/warehouse/inventory'
+import { Route as AuthenticatedDriverDeliveriesIndexRouteImport } from './routes/_authenticated/driver/deliveries/index'
+import { Route as AuthenticatedDriverDeliveriesIdRouteImport } from './routes/_authenticated/driver/deliveries/$id'
 import { Route as AuthenticatedOfficeOrdersIndexRouteImport } from './routes/_authenticated/office/orders/index'
 import { Route as AuthenticatedOfficeOrdersNewRouteImport } from './routes/_authenticated/office/orders/new'
 import { Route as AuthenticatedPurchasingRequestsIndexRouteImport } from './routes/_authenticated/purchasing/requests/index'
@@ -98,6 +100,18 @@ const AuthenticatedWarehouseInventoryRoute =
     path: '/warehouse/inventory',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthenticatedDriverDeliveriesIndexRoute =
+  AuthenticatedDriverDeliveriesIndexRouteImport.update({
+    id: '/driver/deliveries/',
+    path: '/driver/deliveries/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedDriverDeliveriesIdRoute =
+  AuthenticatedDriverDeliveriesIdRouteImport.update({
+    id: '/driver/deliveries/$id',
+    path: '/driver/deliveries/$id',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedOfficeOrdersIndexRoute =
   AuthenticatedOfficeOrdersIndexRouteImport.update({
     id: '/office/orders/',
@@ -136,8 +150,10 @@ export interface FileRoutesByFullPath {
   '/warehouse/delivery-notes': typeof AuthenticatedWarehouseDeliveryNotesRoute
   '/warehouse/incoming-orders': typeof AuthenticatedWarehouseIncomingOrdersRoute
   '/warehouse/inventory': typeof AuthenticatedWarehouseInventoryRoute
+  '/driver/deliveries/$id': typeof AuthenticatedDriverDeliveriesIdRoute
   '/office/orders/new': typeof AuthenticatedOfficeOrdersNewRoute
   '/purchasing/requests/$id': typeof AuthenticatedPurchasingRequestsIdRoute
+  '/driver/deliveries/': typeof AuthenticatedDriverDeliveriesIndexRoute
   '/office/orders/': typeof AuthenticatedOfficeOrdersIndexRoute
   '/purchasing/requests/': typeof AuthenticatedPurchasingRequestsIndexRoute
 }
@@ -154,8 +170,10 @@ export interface FileRoutesByTo {
   '/warehouse/delivery-notes': typeof AuthenticatedWarehouseDeliveryNotesRoute
   '/warehouse/incoming-orders': typeof AuthenticatedWarehouseIncomingOrdersRoute
   '/warehouse/inventory': typeof AuthenticatedWarehouseInventoryRoute
+  '/driver/deliveries/$id': typeof AuthenticatedDriverDeliveriesIdRoute
   '/office/orders/new': typeof AuthenticatedOfficeOrdersNewRoute
   '/purchasing/requests/$id': typeof AuthenticatedPurchasingRequestsIdRoute
+  '/driver/deliveries': typeof AuthenticatedDriverDeliveriesIndexRoute
   '/office/orders': typeof AuthenticatedOfficeOrdersIndexRoute
   '/purchasing/requests': typeof AuthenticatedPurchasingRequestsIndexRoute
 }
@@ -174,8 +192,10 @@ export interface FileRoutesById {
   '/_authenticated/warehouse/delivery-notes': typeof AuthenticatedWarehouseDeliveryNotesRoute
   '/_authenticated/warehouse/incoming-orders': typeof AuthenticatedWarehouseIncomingOrdersRoute
   '/_authenticated/warehouse/inventory': typeof AuthenticatedWarehouseInventoryRoute
+  '/_authenticated/driver/deliveries/$id': typeof AuthenticatedDriverDeliveriesIdRoute
   '/_authenticated/office/orders/new': typeof AuthenticatedOfficeOrdersNewRoute
   '/_authenticated/purchasing/requests/$id': typeof AuthenticatedPurchasingRequestsIdRoute
+  '/_authenticated/driver/deliveries/': typeof AuthenticatedDriverDeliveriesIndexRoute
   '/_authenticated/office/orders/': typeof AuthenticatedOfficeOrdersIndexRoute
   '/_authenticated/purchasing/requests/': typeof AuthenticatedPurchasingRequestsIndexRoute
 }
@@ -194,8 +214,10 @@ export interface FileRouteTypes {
     | '/warehouse/delivery-notes'
     | '/warehouse/incoming-orders'
     | '/warehouse/inventory'
+    | '/driver/deliveries/$id'
     | '/office/orders/new'
     | '/purchasing/requests/$id'
+    | '/driver/deliveries/'
     | '/office/orders/'
     | '/purchasing/requests/'
   fileRoutesByTo: FileRoutesByTo
@@ -212,8 +234,10 @@ export interface FileRouteTypes {
     | '/warehouse/delivery-notes'
     | '/warehouse/incoming-orders'
     | '/warehouse/inventory'
+    | '/driver/deliveries/$id'
     | '/office/orders/new'
     | '/purchasing/requests/$id'
+    | '/driver/deliveries'
     | '/office/orders'
     | '/purchasing/requests'
   id:
@@ -231,8 +255,10 @@ export interface FileRouteTypes {
     | '/_authenticated/warehouse/delivery-notes'
     | '/_authenticated/warehouse/incoming-orders'
     | '/_authenticated/warehouse/inventory'
+    | '/_authenticated/driver/deliveries/$id'
     | '/_authenticated/office/orders/new'
     | '/_authenticated/purchasing/requests/$id'
+    | '/_authenticated/driver/deliveries/'
     | '/_authenticated/office/orders/'
     | '/_authenticated/purchasing/requests/'
   fileRoutesById: FileRoutesById
@@ -336,6 +362,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedWarehouseInventoryRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/driver/deliveries/': {
+      id: '/_authenticated/driver/deliveries/'
+      path: '/driver/deliveries'
+      fullPath: '/driver/deliveries/'
+      preLoaderRoute: typeof AuthenticatedDriverDeliveriesIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/driver/deliveries/$id': {
+      id: '/_authenticated/driver/deliveries/$id'
+      path: '/driver/deliveries/$id'
+      fullPath: '/driver/deliveries/$id'
+      preLoaderRoute: typeof AuthenticatedDriverDeliveriesIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/office/orders/': {
       id: '/_authenticated/office/orders/'
       path: '/office/orders'
@@ -378,8 +418,10 @@ interface AuthenticatedRouteChildren {
   AuthenticatedWarehouseDeliveryNotesRoute: typeof AuthenticatedWarehouseDeliveryNotesRoute
   AuthenticatedWarehouseIncomingOrdersRoute: typeof AuthenticatedWarehouseIncomingOrdersRoute
   AuthenticatedWarehouseInventoryRoute: typeof AuthenticatedWarehouseInventoryRoute
+  AuthenticatedDriverDeliveriesIdRoute: typeof AuthenticatedDriverDeliveriesIdRoute
   AuthenticatedOfficeOrdersNewRoute: typeof AuthenticatedOfficeOrdersNewRoute
   AuthenticatedPurchasingRequestsIdRoute: typeof AuthenticatedPurchasingRequestsIdRoute
+  AuthenticatedDriverDeliveriesIndexRoute: typeof AuthenticatedDriverDeliveriesIndexRoute
   AuthenticatedOfficeOrdersIndexRoute: typeof AuthenticatedOfficeOrdersIndexRoute
   AuthenticatedPurchasingRequestsIndexRoute: typeof AuthenticatedPurchasingRequestsIndexRoute
 }
@@ -397,9 +439,12 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedWarehouseIncomingOrdersRoute:
     AuthenticatedWarehouseIncomingOrdersRoute,
   AuthenticatedWarehouseInventoryRoute: AuthenticatedWarehouseInventoryRoute,
+  AuthenticatedDriverDeliveriesIdRoute: AuthenticatedDriverDeliveriesIdRoute,
   AuthenticatedOfficeOrdersNewRoute: AuthenticatedOfficeOrdersNewRoute,
   AuthenticatedPurchasingRequestsIdRoute:
     AuthenticatedPurchasingRequestsIdRoute,
+  AuthenticatedDriverDeliveriesIndexRoute:
+    AuthenticatedDriverDeliveriesIndexRoute,
   AuthenticatedOfficeOrdersIndexRoute: AuthenticatedOfficeOrdersIndexRoute,
   AuthenticatedPurchasingRequestsIndexRoute:
     AuthenticatedPurchasingRequestsIndexRoute,

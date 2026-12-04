@@ -1,0 +1,1 @@
+import{u as e}from"./button-YX_2KSbp.js";var t={ar:`ar-DZ`,fr:`fr-FR`,en:`en-GB`};function n(){let{i18n:n}=e();return t[n.language]??n.language}export{n as t};

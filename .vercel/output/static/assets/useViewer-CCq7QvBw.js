@@ -1,0 +1,1 @@
+import{r as e}from"./route-BNfFKc5K.js";function t(){return e(`/_authenticated`).useRouteContext().viewer}export{t};

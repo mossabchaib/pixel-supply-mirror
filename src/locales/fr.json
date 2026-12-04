@@ -21,6 +21,8 @@
     "language": "Langue"
   },
   "nav": {
+      "driverDeliveries": "Mes livraisons",
+    "driverDeliveryDetails": "Détail de la livraison",
     "overview": "Vue d'ensemble",
     "operations": "Opérations",
     "management": "Gestion",
@@ -440,6 +442,113 @@
 "deliveryFailed": "Livraison échouée",
 "deliveryFailedBody": "La livraison d'une commande a échoué"
   },
+  "driver": {
+  "actions": {
+    "back": "Retour à la liste",
+    "confirm": "Confirmer la livraison",
+    "fail": "Livraison échouée",
+    "openInMaps": "Ouvrir l’itinéraire",
+    "start": "Démarrer la livraison"
+  },
+  "card": {
+    "open": "Ouvrir",
+    "start": "Démarrer"
+  },
+  "deliveries": {
+    "empty": {
+      "body": "Les livraisons qui vous sont attribuées apparaîtront ici.",
+      "completed": "Aucune livraison terminée pour le moment",
+      "failed": "Aucune livraison échouée",
+      "onTheWay": "Aucune livraison en route",
+      "toStart": "Aucune livraison à démarrer"
+    },
+    "emptySearchBody": "Essayez d’autres mots-clés.",
+    "errorBody": "Impossible de charger les livraisons. Vérifiez votre connexion puis réessayez.",
+    "searchLabel": "Rechercher une livraison",
+    "searchPlaceholder": "N° de BL, de commande ou succursale",
+    "sectionTitle": "Mes livraisons",
+    "stats": {
+      "assigned": "À démarrer",
+      "delivered": "Livrées",
+      "failed": "Échouées",
+      "inTransit": "En route"
+    },
+    "subtitle": "Bonjour {{name}}, voici les livraisons qui vous sont attribuées",
+    "tabs": {
+      "completed": "Terminées ({{count}})",
+      "failed": "Échouées ({{count}})",
+      "onTheWay": "En route ({{count}})",
+      "toStart": "À démarrer ({{count}})"
+    }
+  },
+ 
+  "details": {
+    "actions": "Actions",
+    "failedTitle": "Livraison échouée",
+    "items": "Produits",
+    "noItems": "Aucun produit dans cette commande",
+    "noReason": "Aucun motif enregistré.",
+    "notFound": "Livraison introuvable ou accès non autorisé",
+    "notFoundBody": "Vérifiez le lien ou retournez à la liste des livraisons.",
+    "pendingNote": "Cette livraison n’est pas encore approuvée : vous ne pouvez pas la démarrer pour le moment.",
+    "progress": "Progression de la livraison",
+    "subtitle": "Bon de livraison {{number}}",
+    "summary": "Résumé de la livraison"
+  },
+  "dialogs": {
+    "confirm": {
+      "description": "Saisissez le nom du destinataire pour confirmer que le colis est arrivé.",
+      "noteLabel": "Notes (facultatif)",
+      "notePlaceholder": "Remarques éventuelles sur la livraison",
+      "receiverLabel": "Nom du destinataire",
+      "receiverPlaceholder": "Nom complet du destinataire",
+      "title": "Confirmer la livraison"
+    },
+    "fail": {
+      "description": "Indiquez le motif de l’échec. Les personnes concernées par la commande seront informées.",
+      "reasonLabel": "Motif de l’échec",
+      "reasonPlaceholder": "Exemple : succursale fermée ou destinataire injoignable",
+      "title": "Livraison échouée"
+    },
+    "start": {
+      "description": "Confirmez-vous que vous partez livrer ce colis ? Les personnes concernées par la commande seront informées qu’il est en route.",
+      "title": "Démarrer la livraison"
+    }
+  },
+  "errors": {
+    "generic": "Impossible d’effectuer l’action. Réessayez.",
+    "invalidTransition": "L’état de la livraison ne permet plus cette action. Les données ont été actualisées.",
+    "noteRequired": "Veuillez saisir le motif de l’échec.",
+    "notADriver": "Cette action est réservée aux chauffeurs.",
+    "notYourDelivery": "Cette livraison ne vous est pas attribuée.",
+    "receiverRequired": "Veuillez saisir le nom du destinataire."
+  },
+  "fields": {
+    "address": "Adresse",
+    "blNumber": "N° du BL",
+    "branch": "Succursale",
+    "createdAt": "Date de création",
+    "deliveredAt": "Date de livraison",
+    "driverNote": "Notes du chauffeur",
+    "orderNotes": "Notes de la commande",
+    "orderNumber": "N° de commande",
+    "phone": "Téléphone",
+    "product": "Produit",
+    "quantity": "Quantité",
+    "receiverName": "Nom du destinataire",
+    "sku": "Référence",
+    "unit": "Unité"
+  },
+  "toasts": {
+    "confirmed": "Livraison confirmée avec succès",
+    "failed": "Livraison échouée enregistrée",
+    "started": "Livraison démarrée"
+  },
+  "validation": {
+    "reasonRequired": "Le motif de l’échec est obligatoire.",
+    "receiverRequired": "Le nom du destinataire est obligatoire."
+  }
+},
   "orders": {
     "actions": {
       "cancel": "Annuler la commande",

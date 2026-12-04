@@ -1,0 +1,1 @@
+import{f as e,h as t}from"./i18nInstance-BX-MPlgW.js";import{t as n}from"./useRouter-CQHp66eW.js";var r=t(e(),1);function i(e){let t=n();return r.useCallback(n=>t.navigate({...n,from:n.from??e?.from}),[e?.from,t])}export{i as t};

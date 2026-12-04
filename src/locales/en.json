@@ -21,6 +21,8 @@
     "language": "Language"
   },
   "nav": {
+     "driverDeliveries": "My deliveries",
+  "driverDeliveryDetails": "Delivery details",
     "overview": "Overview",
     "operations": "Operations",
     "management": "Management",
@@ -410,6 +412,113 @@
       "description": "New updates and activity will appear here."
     }
   },
+  "driver": {
+  "actions": {
+    "back": "Back to list",
+    "confirm": "Confirm delivery",
+    "fail": "Delivery failed",
+    "openInMaps": "Open in maps",
+    "start": "Start delivery"
+  },
+  "card": {
+    "open": "Open",
+    "start": "Start"
+  },
+  "deliveries": {
+    "empty": {
+      "body": "Deliveries assigned to you will appear here.",
+      "completed": "No completed deliveries yet",
+      "failed": "No failed deliveries",
+      "onTheWay": "No deliveries on the way",
+      "toStart": "No deliveries waiting to start"
+    },
+    "emptySearchBody": "Try different search terms.",
+    "errorBody": "Could not load deliveries. Check your connection and try again.",
+    "searchLabel": "Search deliveries",
+    "searchPlaceholder": "Search by BL number, order number or branch",
+    "sectionTitle": "My deliveries",
+    "stats": {
+      "assigned": "To start",
+      "delivered": "Delivered",
+      "failed": "Failed",
+      "inTransit": "In transit"
+    },
+    "subtitle": "Hello {{name}}, here are the deliveries assigned to you",
+    "tabs": {
+      "completed": "Completed ({{count}})",
+      "failed": "Failed ({{count}})",
+      "onTheWay": "On the way ({{count}})",
+      "toStart": "To start ({{count}})"
+    }
+  },
+  "details": {
+    "actions": "Actions",
+    "failedTitle": "Delivery failed",
+    "items": "Products",
+    "noItems": "No products in this order",
+    "noReason": "No reason recorded.",
+    "notFound": "Delivery not found or you have no access",
+    "notFoundBody": "Check the link or go back to the deliveries list.",
+    "pendingNote": "This delivery has not been approved yet, so you cannot start it for now.",
+    "progress": "Delivery progress",
+    "subtitle": "Delivery note {{number}}",
+    "summary": "Delivery summary"
+  },
+  "dialogs": {
+    "confirm": {
+      "description": "Enter the receiver's name to confirm the package has arrived.",
+      "noteLabel": "Notes (optional)",
+      "notePlaceholder": "Any remarks about the delivery",
+      "receiverLabel": "Receiver name",
+      "receiverPlaceholder": "Receiver's full name",
+      "title": "Confirm delivery"
+    },
+    "fail": {
+      "description": "State why the delivery failed. The people involved in the order will be notified.",
+      "reasonLabel": "Reason for failure",
+      "reasonPlaceholder": "Example: branch closed or receiver unreachable",
+      "title": "Delivery failed"
+    },
+    "start": {
+      "description": "Are you sure you are leaving to deliver this package? The people involved in the order will be told it is on the way.",
+      "title": "Start delivery"
+    }
+  },
+  "errors": {
+    "generic": "Could not perform the action. Please try again.",
+    "invalidTransition": "The delivery's status no longer allows this action. The data has been refreshed.",
+    "noteRequired": "Please enter the reason for the failure.",
+    "notADriver": "This action is reserved for drivers.",
+    "notYourDelivery": "This delivery is not assigned to you.",
+    "receiverRequired": "Please enter the receiver's name."
+  },
+  "fields": {
+    "address": "Address",
+    "blNumber": "Delivery note no.",
+    "branch": "Branch",
+    "createdAt": "Created on",
+    "deliveredAt": "Delivered on",
+    "driverNote": "Driver notes",
+    "orderNotes": "Order notes",
+    "orderNumber": "Order no.",
+    "phone": "Phone",
+    "product": "Product",
+    "quantity": "Quantity",
+    "receiverName": "Receiver name",
+    "sku": "SKU",
+    "unit": "Unit"
+  },
+  "toasts": {
+    "confirmed": "Delivery confirmed successfully",
+    "failed": "Failed delivery recorded",
+    "started": "Delivery started"
+  },
+  "validation": {
+    "reasonRequired": "The reason for failure is required.",
+    "receiverRequired": "The receiver's name is required."
+  }
+},
+
   "events": {
     "newOrder": "New order",
     "newOrderBody": "A new order has been submitted and is awaiting review",

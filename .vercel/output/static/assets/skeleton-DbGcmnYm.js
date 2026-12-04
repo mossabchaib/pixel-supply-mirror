@@ -1,0 +1,1 @@
+import{d as e}from"./i18nInstance-BX-MPlgW.js";import{n as t}from"./button-YX_2KSbp.js";var n=e();function r({className:e,...r}){return(0,n.jsx)(`div`,{className:t(`animate-pulse rounded-md bg-primary/10`,e),...r})}export{r as t};

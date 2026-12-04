@@ -15,5 +15,7 @@ export const routeDefinitions = {
  purchaseRequests: { path: '/purchasing/requests', title: 'nav.purchaseRequests', roles: teams.purchasing },
  purchaseDetails: { path: '/purchasing/requests/$id', title: 'nav.purchaseDetails', roles: teams.purchasing },
  branchDeliveries: { path: '/branch/deliveries', title: 'nav.branchDeliveries', roles: teams.branch },
+driverDeliveries: { path: '/driver/deliveries', title: 'nav.driverDeliveries', roles: teams.driver },
+driverDeliveryDetails: { path: '/driver/deliveries/$id', title: 'nav.driverDeliveryDetails', roles: teams.driver },
 } as const satisfies Record<string,{path:string;title:string;roles:readonly WebRole[]}>;
 export type PageKey = keyof typeof routeDefinitions;
