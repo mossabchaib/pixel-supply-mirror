@@ -1,1 +1,0 @@
-import{d as e}from"./i18nInstance-BX-MPlgW.js";var t=e();function n({title:e,value:n,detail:r,icon:i}){return(0,t.jsxs)(`article`,{className:`stat-card`,children:[(0,t.jsxs)(`div`,{children:[(0,t.jsx)(`span`,{children:e}),(0,t.jsx)(`strong`,{children:n}),r&&(0,t.jsx)(`p`,{children:r})]}),(0,t.jsx)(`div`,{className:`stat-icon`,children:(0,t.jsx)(i,{})})]})}export{n as t};
