@@ -84,9 +84,13 @@ export function LoginPage() {
         <div className="absolute -bottom-20 -end-20 h-72 w-72 rounded-full border border-white/5" />
 
         <div className="relative z-10 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600">
-            <Truck className="h-6 w-6" />
-          </div>
+       <div className="flex h-11 w-11 items-center justify-center bg-transparent">
+<img
+  src="/Logo.png"
+  alt="Smart Supply Chain Logo"
+  className="h-full w-full object-contain"
+/>
+</div>
           <div>
             <p className="font-bold tracking-tight">
               {t("auth.login.brandName")}

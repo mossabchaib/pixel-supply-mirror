@@ -52,9 +52,13 @@ export function AppSidebar() {
       {/* Brand */}
       <SidebarHeader className="border-b border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950">
         <div className="flex h-11 items-center gap-3 overflow-hidden px-1 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm shadow-blue-600/20">
-            <Truck className="size-5" />
-          </div>
+            <div className="flex h-11 w-11 items-center justify-center bg-transparent">
+<img
+  src="/Logo.png"
+  alt="Smart Supply Chain Logo"
+  className="h-full w-full object-contain"
+/>
+</div>
 
           <div className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
             <p className="truncate text-sm font-bold tracking-tight text-slate-900 dark:text-slate-100">
