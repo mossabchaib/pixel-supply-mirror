@@ -172,9 +172,13 @@ export function LoginPage() {
 
           {/* Mobile Brand */}
           <div className="flex flex-col items-center gap-3 lg:hidden">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg shadow-primary/20">
-              <Truck className="h-7 w-7" />
-            </div>
+            <div className="flex h-11 w-11 items-center justify-center bg-transparent">
+<img
+  src="/Logo.png"
+  alt="Smart Supply Chain Logo"
+  className="h-full w-full object-contain"
+/>
+</div>
             <div className="text-center">
               <h1 className="text-xl font-bold">
                 {t("auth.login.mobileTitle")}
