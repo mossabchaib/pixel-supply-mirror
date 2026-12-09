@@ -62,7 +62,7 @@ export function PurchaseItemsEditor({
       items.map((item) => [
         item.id,
         {
-          qty: item.purchased_qty > 0 ? String(item.purchased_qty) : "",
+          qty: String(item.purchased_qty > 0 ? item.purchased_qty : item.required_qty),
           price: item.unit_price !== null ? String(item.unit_price) : "",
         },
       ]),
